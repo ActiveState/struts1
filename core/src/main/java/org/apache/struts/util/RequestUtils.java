@@ -452,6 +452,12 @@ public class RequestUtils {
                     stripped.substring(0, stripped.length() - suffix.length());
             }
 
+            // CVE-2014-0114 Community Patch: Block ClassLoader manipulation
+            String regex = "(.*\\.|^|.*|\\[('|\"))(c|C)lass(\\.|('|\")]|\\[).*";
+            if (stripped != null && stripped.matches(regex)) {
+                continue; // Skip malicious ClassLoader parameters
+            }
+
             Object parameterValue = null;
 
             if (isMultipart) {
